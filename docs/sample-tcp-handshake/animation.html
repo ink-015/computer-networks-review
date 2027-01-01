@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TCP 三次握手 · 60 秒速通样片</title>
+<style>
+  html,body{margin:0;padding:0;background:#f6f8fb}
+  body{width:1920px;height:1080px;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+  svg{display:block}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#dbe4f0"/>
+    </pattern>
+    <radialGradient id="gBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#17212e" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#17212e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- ================= 背景 ================= -->
+  <rect width="1920" height="1080" fill="#f6f8fb"/>
+  <circle cx="1800" cy="60" r="420" fill="url(#gBlue)"/>
+  <circle cx="80" cy="1060" r="400" fill="url(#gTeal)"/>
+  <rect width="1920" height="1080" fill="url(#dots)" opacity=".85"/>
+
+  <!-- ================= 顶栏 ================= -->
+  <g>
+    <rect x="120" y="33" width="14" height="14" rx="4" fill="#2563eb"/>
+    <text x="146" y="48" font-size="20" font-weight="600" fill="#7d8a9b">计算机网络 · 一小时速通</text>
+    <text x="1800" y="48" font-size="20" fill="#7d8a9b" text-anchor="end">第 3 章 · 运输层 ｜ TCP 连接管理</text>
+    <line x1="120" y1="76" x2="1800" y2="76" stroke="#e4eaf2" stroke-width="2"/>
+  </g>
+
+  <!-- ================= 标题区 ================= -->
+  <g>
+    <text x="1800" y="238" font-size="150" font-weight="800" fill="#e4ecf8" text-anchor="end">03</text>
+    <rect x="120" y="100" width="184" height="36" rx="18" fill="#e8f0fe"/>
+    <text x="212" y="124" font-size="18" font-weight="700" fill="#2563eb" text-anchor="middle">第 3 章 · 运输层</text>
+    <text x="120" y="202" font-size="62" font-weight="800" fill="#17212e" letter-spacing="1">TCP 三次握手</text>
+    <text x="122" y="240" font-size="23" fill="#7d8a9b" letter-spacing="1">TCP Three-Way Handshake · 连接建立</text>
+  </g>
+
+  <!-- ================= 舞台 ================= -->
+  <g id="stage" transform="translate(0,262)">
+
+    <!-- 图区 -->
+    <g id="diagram">
+      <!-- 生命线 -->
+      <line x1="550" y1="74" x2="550" y2="520" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 8"/>
+      <line x1="1370" y1="74" x2="1370" y2="520" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 8"/>
+
+      <!-- 客户端 -->
+      <g>
+        <rect x="420" y="8" width="260" height="62" rx="16" fill="#ffffff" stroke="#bfd3ff" stroke-width="2" filter="url(#shadowSm)"/>
+        <circle cx="470" cy="39" r="6" fill="#2563eb"/>
+        <text x="570" y="48" font-size="25" font-weight="700" fill="#17212e" text-anchor="middle">客户端 <tspan fill="#7d8a9b" font-weight="500">Client</tspan></text>
+      </g>
+      <!-- 服务器 -->
+      <g>
+        <rect x="1240" y="8" width="260" height="62" rx="16" fill="#ffffff" stroke="#a7e3d9" stroke-width="2" filter="url(#shadowSm)"/>
+        <circle cx="1290" cy="39" r="6" fill="#0d9488"/>
+        <text x="1390" y="48" font-size="25" font-weight="700" fill="#17212e" text-anchor="middle">服务器 <tspan fill="#7d8a9b" font-weight="500">Server</tspan></text>
+      </g>
+
+      <!-- 状态 pill -->
+      <g>
+        <rect id="pillClientBg" x="462" y="86" width="176" height="38" rx="19" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text id="pillClientTxt" x="550" y="111" font-size="18" font-weight="700" text-anchor="middle" fill="#7d8a9b" font-family="Consolas,'Cascadia Code',monospace">CLOSED</text>
+        <rect id="pillServerBg" x="1282" y="86" width="176" height="38" rx="19" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text id="pillServerTxt" x="1370" y="111" font-size="18" font-weight="700" text-anchor="middle" fill="#7d8a9b" font-family="Consolas,'Cascadia Code',monospace">LISTEN</text>
+      </g>
+
+      <!-- ① SYN -->
+      <g>
+        <path id="a1line" d="M 578 200 L 1338 200" data-x1="578" data-x2="1338" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <polygon id="a1head" points="1344,200 1312,184 1312,216" fill="#2563eb" opacity="0"/>
+        <circle id="a1dot" cx="578" cy="200" r="7" fill="#2563eb" opacity="0"/>
+        <g id="a1label" opacity="0">
+          <text x="960" y="176" font-size="27" font-weight="700" fill="#17212e" text-anchor="middle" stroke="#f6f8fb" stroke-width="10" paint-order="stroke" stroke-linejoin="round">① SYN=1, seq=x</text>
+        </g>
+      </g>
+
+      <!-- ② SYNACK -->
+      <g>
+        <path id="a2line" d="M 1342 330 L 582 330" data-x1="1342" data-x2="582" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <polygon id="a2head" points="576,330 608,314 608,346" fill="#0d9488" opacity="0"/>
+        <circle id="a2dot" cx="1342" cy="330" r="7" fill="#0d9488" opacity="0"/>
+        <g id="a2label" opacity="0">
+          <text x="960" y="306" font-size="27" font-weight="700" fill="#17212e" text-anchor="middle" stroke="#f6f8fb" stroke-width="10" paint-order="stroke" stroke-linejoin="round">② SYN=1, ACK=1, seq=y, ack=x+1</text>
+        </g>
+      </g>
+
+      <!-- ③ ACK -->
+      <g>
+        <path id="a3line" d="M 578 460 L 1338 460" data-x1="578" data-x2="1338" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <polygon id="a3head" points="1344,460 1312,444 1312,476" fill="#7c3aed" opacity="0"/>
+        <circle id="a3dot" cx="578" cy="460" r="7" fill="#7c3aed" opacity="0"/>
+        <g id="a3label" opacity="0">
+          <text x="960" y="436" font-size="27" font-weight="700" fill="#17212e" text-anchor="middle" stroke="#f6f8fb" stroke-width="10" paint-order="stroke" stroke-linejoin="round">③ ACK=1, ack=y+1</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ============ 叠层 E：不携带数据＝消耗序号 ============ -->
+    <g id="ovE" opacity="0">
+      <rect x="530" y="122" width="860" height="330" rx="26" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5" filter="url(#shadow)"/>
+      <rect x="582" y="160" width="212" height="38" rx="19" fill="#fef3c7"/>
+      <text x="688" y="186" font-size="18" font-weight="700" fill="#b45309" text-anchor="middle">注意 · 序号怎么算</text>
+      <text x="582" y="262" font-size="40" font-weight="700" fill="#17212e">前两次报文段不携带数据</text>
+      <text x="582" y="326" font-size="40" font-weight="800" fill="#b45309">但各自消耗 1 个序号</text>
+      <line x1="582" y1="360" x2="1338" y2="360" stroke="#e4eaf2" stroke-width="2"/>
+      <text x="582" y="404" font-size="24" fill="#7d8a9b">→ 所以 ③ 的 seq = x + 1，ack = y + 1</text>
+    </g>
+
+    <!-- ============ 叠层 F：为什么不是两次 ============ -->
+    <g id="ovF" opacity="0">
+      <rect x="360" y="46" width="1200" height="500" rx="28" fill="#ffffff" stroke="#dbe4f0" stroke-width="2" filter="url(#shadow)"/>
+      <text x="430" y="130" font-size="44" font-weight="800" fill="#17212e">为什么不能只握两次？</text>
+      <rect x="430" y="150" width="64" height="6" rx="3" fill="#2563eb"/>
+      <g id="f_b1" opacity="0">
+        <circle cx="446" cy="232" r="20" fill="#e8f0fe"/>
+        <text x="446" y="240" font-size="20" font-weight="800" fill="#2563eb" text-anchor="middle">1</text>
+        <text x="486" y="244" font-size="34" font-weight="600" fill="#17212e">服务器无法确认客户端的接收能力</text>
+      </g>
+      <g id="f_b2" opacity="0">
+        <circle cx="446" cy="322" r="20" fill="#fef3c7"/>
+        <text x="446" y="330" font-size="20" font-weight="800" fill="#b45309" text-anchor="middle">2</text>
+        <text x="486" y="334" font-size="34" font-weight="600" fill="#17212e">滞留的旧连接请求，会被误当成新连接</text>
+      </g>
+      <g id="f_b3" opacity="0">
+        <circle cx="446" cy="412" r="20" fill="#fee2e2"/>
+        <text x="446" y="420" font-size="20" font-weight="800" fill="#b91c1c" text-anchor="middle">3</text>
+        <text x="486" y="424" font-size="34" font-weight="600" fill="#17212e">结果：<tspan fill="#b91c1c" font-weight="800">半开连接</tspan>，白白占用资源</text>
+      </g>
+    </g>
+
+    <!-- ============ 叠层 G：收尾 ============ -->
+    <g id="ovG" opacity="0">
+      <circle cx="960" cy="206" r="64" fill="#d9f5f0"/>
+      <path d="M 926 208 L 952 234 L 996 186" fill="none" stroke="#0d9488" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="960" y="376" font-size="82" font-weight="800" fill="#17212e" text-anchor="middle">三次握手，缺一不可</text>
+      <text x="960" y="438" font-size="26" fill="#7d8a9b" text-anchor="middle" letter-spacing="2">TCP Three-Way Handshake</text>
+    </g>
+  </g>
+
+  <!-- ================= 字幕条 ================= -->
+  <g id="subbar">
+    <rect x="120" y="888" width="1680" height="118" rx="20" fill="#ffffff" stroke="#e4eaf2" stroke-width="2" filter="url(#shadowSm)"/>
+    <rect x="120" y="888" width="10" height="118" rx="5" fill="#2563eb"/>
+    <text id="sceneNo" x="1760" y="922" font-size="18" font-weight="600" fill="#a3b0c2" text-anchor="end">01 / 07</text>
+
+    <g id="sub0" opacity="0"><text x="168" y="958" font-size="31" font-weight="500" fill="#17212e">TCP 是面向连接的协议，在传输数据之前，双方必须先完成三次握手。</text></g>
+    <g id="sub1" opacity="0"><text x="168" y="958" font-size="31" font-weight="500" fill="#17212e">第一次握手：客户端发送 SYN 置位的报文段，seq = x，进入 SYN_SENT 状态。</text></g>
+    <g id="sub2" opacity="0"><text x="168" font-size="31" font-weight="500" fill="#17212e"><tspan x="168" y="930">第二次握手：服务器回复 SYN=1、ACK=1 的报文段，</tspan><tspan x="168" dy="52">seq = y，ack = x + 1，进入 SYN_RCVD 状态。</tspan></text></g>
+    <g id="sub3" opacity="0"><text x="168" font-size="31" font-weight="500" fill="#17212e"><tspan x="168" y="930">第三次握手：客户端回送 ACK，ack = y + 1；</tspan><tspan x="168" dy="52">双方进入 ESTABLISHED 状态，连接建立完成。</tspan></text></g>
+    <g id="sub4" opacity="0"><text x="168" y="958" font-size="31" font-weight="500" fill="#17212e">注意：前两次报文段不携带数据，但各自消耗一个序号。</text></g>
+    <g id="sub5" opacity="0"><text x="168" font-size="31" font-weight="500" fill="#17212e"><tspan x="168" y="930">为什么不能只握两次？服务器无法确认客户端的接收能力，</tspan><tspan x="168" dy="52">也挡不住滞留网络中的旧连接请求——误当成新连接就会留下半开连接。</tspan></text></g>
+    <g id="sub6" opacity="0"><text x="168" y="958" font-size="31" font-weight="500" fill="#17212e">所以：三次握手，缺一不可。</text></g>
+  </g>
+
+  <!-- ================= 进度与页脚 ================= -->
+  <line x1="120" y1="1034" x2="1800" y2="1034" stroke="#e4eaf2" stroke-width="5" stroke-linecap="round"/>
+  <rect id="progFill" x="120" y="1031.5" width="0" height="5" rx="2.5" fill="#2563eb"/>
+  <text id="tcode" x="120" y="1066" font-size="18" fill="#7d8a9b" font-family="Consolas,'Cascadia Code',monospace">00:00 / 01:03</text>
+  <text x="1800" y="1066" font-size="18" fill="#7d8a9b" text-anchor="end">SVG 动画 · edge-tts 配音 · 0 积分</text>
+
+  <rect id="safeProbe" x="-10" y="-10" width="1" height="1" fill="none"/>
+</svg>
+
+<script>
+(function(){
+  const T = [0.10, 7.14, 18.61, 29.48, 39.73, 45.10, 59.85];
+  const DUR = 62.93;
+  const $ = id => document.getElementById(id);
+  const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const ease = t => t<=0?0 : t>=1?1 : (t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2);
+  const seg = (t,a,b)=>clamp((t-a)/(b-a));
+
+  const AR = [
+    {n:1, t0:7.35},
+    {n:2, t0:18.85},
+    {n:3, t0:29.75}
+  ];
+
+  const PILL = {
+    'CLOSED':      ['#f1f5f9','#cbd5e1','#7d8a9b'],
+    'LISTEN':      ['#f1f5f9','#cbd5e1','#7d8a9b'],
+    'SYN_SENT':    ['#e8f0fe','#93b4f8','#2563eb'],
+    'SYN_RCVD':    ['#fef3c7','#f0c36a','#b45309'],
+    'ESTABLISHED': ['#d9f5f0','#7ad6c9','#0d9488']
+  };
+  function setPill(bg, txt, state){
+    const c = PILL[state];
+    bg.setAttribute('fill', c[0]);
+    bg.setAttribute('stroke', c[1]);
+    txt.setAttribute('fill', c[2]);
+    txt.textContent = state;
+  }
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec/60), s = sec%60;
+    return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+
+  function setTime(t){
+    t = Math.max(0, Math.min(DUR, t));
+
+    // ---- 三条箭头逐条绘制 ----
+    AR.forEach(({n,t0})=>{
+      const line = $('a'+n+'line'), head = $('a'+n+'head'), dot = $('a'+n+'dot'), lab = $('a'+n+'label');
+      const p = ease(seg(t, t0, t0+2.1));
+      const x1 = +line.dataset.x1, x2 = +line.dataset.x2;
+      line.style.strokeDasharray = p>0 ? (p.toFixed(4) + ' 2') : '0 2';
+      line.style.opacity = p>0 ? 1 : 0;
+      head.style.opacity = seg(p, 0.86, 1);
+      dot.setAttribute('cx', x1 + (x2-x1)*p);
+      dot.style.opacity = (p>0.02 && p<0.99) ? 1 : 0;
+      lab.style.opacity = seg(p, 0.15, 0.55);
+    });
+
+    // ---- 状态机 ----
+    const cState = t < 13.0 ? 'CLOSED' : (t < 36.5 ? 'SYN_SENT' : 'ESTABLISHED');
+    const sState = t < 27.8 ? 'LISTEN' : (t < 36.5 ? 'SYN_RCVD' : 'ESTABLISHED');
+    setPill($('pillClientBg'), $('pillClientTxt'), cState);
+    setPill($('pillServerBg'), $('pillServerTxt'), sState);
+
+    // ---- 叠层 E ----
+    const eIn = ease(seg(t, 39.90, 40.35));
+    const eOut = 1 - ease(seg(t, 44.90, 45.20));
+    const eOp = Math.min(eIn, eOut);
+    $('ovE').style.opacity = eOp;
+    $('ovE').setAttribute('transform', 'translate(0,' + (14*(1-eIn)).toFixed(2) + ')');
+
+    // ---- 叠层 F ----
+    const fIn = ease(seg(t, 45.20, 45.60));
+    const fOut = 1 - ease(seg(t, 59.70, 60.00));
+    $('ovF').style.opacity = Math.min(fIn, fOut);
+    [['f_b1',45.85],['f_b2',52.00],['f_b3',56.30]].forEach(([id,tt])=>{
+      const p = ease(seg(t, tt, tt+0.5));
+      const g = $(id);
+      g.style.opacity = p;
+      g.setAttribute('transform', 'translate(0,' + (14*(1-p)).toFixed(2) + ')');
+    });
+
+    // ---- 叠层 G ----
+    $('ovG').style.opacity = ease(seg(t, 59.95, 60.50));
+
+    // ---- 图区变暗 ----
+    let dim = 0;
+    dim = Math.max(dim, 0.92 * ease(seg(t, 39.88, 40.25)));
+    dim = Math.max(dim, 0.90 * ease(seg(t, 45.05, 45.40)));
+    dim = Math.max(dim, 0.985 * ease(seg(t, 59.85, 60.20)));
+    $('diagram').style.opacity = 1 - dim;
+
+    // ---- 字幕逐句切换 ----
+    for (let i=0;i<7;i++){
+      const s = i===0 ? 0 : T[i];
+      const e = i<6 ? T[i+1] : DUR;
+      let o = 0;
+      if (t >= s-0.02 && t < e){
+        o = Math.min(ease(seg(t, s, s+0.25)), 1 - ease(seg(t, e-0.22, e)));
+      }
+      $('sub'+i).style.opacity = Math.max(0, o);
+    }
+
+    // ---- 段号 / 进度 / 时间码 ----
+    let cur = 0;
+    for (let i=0;i<T.length;i++) if (t >= T[i]) cur = i;
+    $('sceneNo').textContent = String(cur+1).padStart(2,'0') + ' / 07';
+    $('progFill').setAttribute('width', (1680 * clamp(t/DUR)).toFixed(1));
+    $('tcode').textContent = fmt(t) + ' / ' + fmt(DUR);
+  }
+
+  window.setTime = setTime;
+  window.DUR = DUR;
+
+  const params = new URLSearchParams(location.search);
+  const capture = params.has('capture');
+
+  // 预览用：带音频自动播放（capture 模式下不启动）
+  if (!capture){
+    const au = new Audio('narration_yunxi.mp3');
+    let playing = false, raf = null, startAt = 0;
+    function tick(now){
+      if (!playing) return;
+      let t = au.currentTime;
+      if (au.ended || t >= DUR){ playing = false; setTime(DUR); return; }
+      setTime(t);
+      raf = requestAnimationFrame(tick);
+    }
+    document.addEventListener('click', ()=>{
+      if (playing){ au.pause(); playing = false; cancelAnimationFrame(raf); return; }
+      if (au.currentTime >= DUR-0.05 || au.ended){ au.currentTime = 0; }
+      au.play().then(()=>{ playing = true; raf = requestAnimationFrame(tick); }).catch(()=>{});
+    });
+    au.addEventListener('ended', ()=>{ setTime(DUR); });
+    setTime(0);
+  } else {
+    setTime(0);
+  }
+})();
+</script>
+</body>
+</html>
