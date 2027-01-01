@@ -1,6 +1,6 @@
 # ---- 段内缓存（可由脚本重建，不入库）----
 s*/audio/
-s*/render/frames/
+s*/render/
 s*/preview/_*
 
 # ---- Python ----
