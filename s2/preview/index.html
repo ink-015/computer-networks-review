@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>s2 · 第 4 章 网络层：数据平面 · 分镜总览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#17212e}
+header{padding:34px 44px 18px}
+h1{margin:0 0 8px;font-size:30px;letter-spacing:.5px}
+.sub{color:#64748b;font-size:15px;line-height:1.7}
+.sub b{color:#2563eb}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:22px;padding:10px 44px 60px}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 22px rgba(15,23,42,.08);overflow:hidden;border:1px solid #e2e8f0}
+.meta{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px;flex-wrap:wrap}
+.no{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:9px;background:#e8f0fe;color:#2563eb;font-weight:800;font-size:13px}
+.meta b{font-size:16px}
+.tag{color:#0d9488;background:#d9f5f0;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.lv{color:#b45309;background:#fef3c7;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tm{margin-left:auto;color:#94a3b8;font-size:12px}
+img{display:block;width:100%;border-top:1px solid #eef2f7}
+.hint{padding:0 44px 6px;color:#64748b;font-size:13px}
+code{background:#e2e8f0;border-radius:5px;padding:1px 6px;font-size:12px}
+</style></head><body>
+<header>
+  <h1>s2 · 第 4 章 网络层：数据平面 · 分镜总览</h1>
+  <div class="sub">20 个场景 · 总时长 <b>21:23</b> · 5,969 字口播 · 音色 云希（zh-CN-YunxiNeural，速率 +0%，音高 -10Hz）<br>
+  每一帧取「该场景最后一句口播结束 + 2.2 s」的画面，即所有元素均已出现；真实播放时元素随旁白逐句出现。</div>
+</header>
+<div class="hint">交互预览：打开 <code>animation.html</code> —— 点画面 播放/暂停，点或拖动进度条 跳转，悬停进度条看时间，<code>←</code> <code>→</code> 微调 5 s（Shift 30 s），空格 播放/暂停。</div>
+<div class="grid">
+<div class="card">
+  <div class="meta"><span class="no">01</span><b>转发 与 路由：数据平面 vs 控制平面</b>
+    <span class="tag">4.1 / 4.2</span><span class="lv">重点深入</span>
+    <span class="tm">00:00 · 53.9s</span></div>
+  <img src="sc01_2.1.png" alt="转发 与 路由：数据平面 vs 控制平面">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">02</span><b>虚电路网络：三要素、三阶段、逐跳换号</b>
+    <span class="tag">4.2 专题</span><span class="lv">重点深入</span>
+    <span class="tm">00:53 · 67.8s</span></div>
+  <img src="sc02_2.2.png" alt="虚电路网络：三要素、三阶段、逐跳换号">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">03</span><b>数据报网络 与 VC 对比</b>
+    <span class="tag">4.2 专题</span><span class="lv">重点深入</span>
+    <span class="tm">02:01 · 76.2s</span></div>
+  <img src="sc03_2.3.png" alt="数据报网络 与 VC 对比">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">04</span><b>路由器内部：输入端口、交换结构、输出端口</b>
+    <span class="tag">4.3</span><span class="lv">考 / 了解</span>
+    <span class="tm">03:17 · 61.1s</span></div>
+  <img src="sc04_2.4.png" alt="路由器内部：输入端口、交换结构、输出端口">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">05</span><b>IPv4 首部 与 分片三字段</b>
+    <span class="tag">4.4</span><span class="lv">考</span>
+    <span class="tm">04:18 · 73.8s</span></div>
+  <img src="sc05_2.6.png" alt="IPv4 首部 与 分片三字段">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">06</span><b>分片计算：MTU 1500 手算一遍</b>
+    <span class="tag">4.4</span><span class="lv">考</span>
+    <span class="tm">05:32 · 82.8s</span></div>
+  <img src="sc06_2.7.png" alt="分片计算：MTU 1500 手算一遍">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">07</span><b>例：MTU 1000 时分片三连</b>
+    <span class="tag">手册 4.4</span><span class="lv">考</span>
+    <span class="tm">06:55 · 52.2s</span></div>
+  <img src="sc07_2.7a.png" alt="例：MTU 1000 时分片三连">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">08</span><b>IPv4 编址 与 有类编址</b>
+    <span class="tag">4.5</span><span class="lv">考</span>
+    <span class="tm">07:47 · 76.2s</span></div>
+  <img src="sc08_2.8.png" alt="IPv4 编址 与 有类编址">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">09</span><b>子网、子网掩码 与 CIDR</b>
+    <span class="tag">4.5</span><span class="lv">考</span>
+    <span class="tm">09:04 · 72.6s</span></div>
+  <img src="sc09_2.9.png" alt="子网、子网掩码 与 CIDR">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">10</span><b>例：192.168.1.130/26 的网络地址与广播地址</b>
+    <span class="tag">手册 4.5</span><span class="lv">考</span>
+    <span class="tm">10:16 · 48.6s</span></div>
+  <img src="sc10_2.9a.png" alt="例：192.168.1.130/26 的网络地址与广播地址">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">11</span><b>例：四条 /24 聚合成 CIDR 块</b>
+    <span class="tag">手册 4.5</span><span class="lv">考</span>
+    <span class="tm">11:05 · 47.7s</span></div>
+  <img src="sc11_2.9b.png" alt="例：四条 /24 聚合成 CIDR 块">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">12</span><b>最长前缀匹配：转发表查找</b>
+    <span class="tag">4.5</span><span class="lv">考</span>
+    <span class="tm">11:52 · 56.9s</span></div>
+  <img src="sc12_2.10.png" alt="最长前缀匹配：转发表查找">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">13</span><b>例：最长前缀匹配查一遍</b>
+    <span class="tag">手册 4.5</span><span class="lv">考</span>
+    <span class="tm">12:49 · 62.7s</span></div>
+  <img src="sc13_2.10a.png" alt="例：最长前缀匹配查一遍">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">14</span><b>子网划分计算：借位、网络地址、广播地址</b>
+    <span class="tag">4.5</span><span class="lv">考</span>
+    <span class="tm">13:52 · 102.3s</span></div>
+  <img src="sc14_2.11.png" alt="子网划分计算：借位、网络地址、广播地址">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">15</span><b>DHCP：即插即用的四步</b>
+    <span class="tag">4.6</span><span class="lv">考</span>
+    <span class="tm">15:34 · 57.7s</span></div>
+  <img src="sc15_2.12.png" alt="DHCP：即插即用的四步">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">16</span><b>NAT：私有地址如何上网</b>
+    <span class="tag">4.6</span><span class="lv">考</span>
+    <span class="tm">16:32 · 64.3s</span></div>
+  <img src="sc16_2.13.png" alt="NAT：私有地址如何上网">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">17</span><b>例：NAT 表跟着一个包走一遭</b>
+    <span class="tag">手册 4.6</span><span class="lv">考</span>
+    <span class="tm">17:36 · 50.8s</span></div>
+  <img src="sc17_2.13a.png" alt="例：NAT 表跟着一个包走一遭">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">18</span><b>IPv6 与 隧道</b>
+    <span class="tag">4.7</span><span class="lv">考</span>
+    <span class="tm">18:27 · 60.5s</span></div>
+  <img src="sc18_2.14.png" alt="IPv6 与 隧道">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">19</span><b>广义转发：匹配 + 动作 与 OpenFlow 流表</b>
+    <span class="tag">4.4</span><span class="lv">考</span>
+    <span class="tm">19:28 · 63.9s</span></div>
+  <img src="sc19_2.15.png" alt="广义转发：匹配 + 动作 与 OpenFlow 流表">
+</div>
+<div class="card">
+  <div class="meta"><span class="no">20</span><b>第 4 章易混点</b>
+    <span class="tag">4.9</span><span class="lv">考</span>
+    <span class="tm">20:31 · 51.7s</span></div>
+  <img src="sc20_2.16.png" alt="第 4 章易混点">
+</div>
+</div></body></html>

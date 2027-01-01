@@ -1,93 +1,139 @@
 # s2 · 第 4 章 网络层：数据平面
 
-> **状态**：v0.1.0 · 已立项，内容待制作（目前只有计划，尚无讲稿 / 配音 / 动画）
-> 计划规模：20 场景 · 约 1365 s（22.8 分）· 约 6,146 字口播 ｜ 版本记录：[CHANGELOG.md](CHANGELOG.md) ｜ 标签：`s2-v0.1.0`
-> 音色沿用全片统一设置：`zh-CN-YunxiNeural`，速率 `+0%`，音高 `-10Hz`
+> **状态**：v1.0.0 · 已发布（讲稿 + 配音 + 动画 + 分镜预览齐备）｜ **规模**：20 场景 · 21:23（1283.6 s）· 5,969 字口播
+> 音色：`zh-CN-YunxiNeural`（云希），速率 `+0%`，音高 `-10Hz` ｜ 版本记录：[CHANGELOG.md](CHANGELOG.md) ｜ 标签：`s2-v1.0.0`
 
 ---
 
 ## 1. 项目定位与范围
 
-- **定位**：速通视频第 2 个知识段（s2），对应教材**第 4 章 网络层：数据平面**。本段是一个与 s1 **并列的独立项目**：自己的目录、自己的稿子、自己的脚本副本、自己的 README / CHANGELOG / 版本标签，**不引用也不修改 s1 的任何文件**。
-- **计划覆盖**：转发与路由、虚电路网络（三要素 / 三阶段 / 逐跳换号）、数据报网络与对比、路由器内部（输入端口 / 交换结构 / 输出端口；排队与调度只做了解）、IP 数据报首部与分片（含两道分片算例）、IPv4 编址与有类编址、子网 / 子网掩码 / CIDR（含 3 道算例）、最长前缀匹配（含算例）、子网划分计算、DHCP、NAT（含算例）、IPv6 与隧道、广义转发 / OpenFlow 流表、第 4 章易混点。
-- **考纲边界**（依据考试范围）：
-  - `4.2.3–4.2.5` 输出端口 / 排队 / 调度 → **只做了解**（2.4 场景末尾一句带过）；
-  - `4.4.3` OpenFlow 实例 → 了解；`4.4` 整体按考纲以「通用转发 / 匹配+动作 / 流表」为主（2.15）；
-  - **虚电路与数据报网络需深入**（2.2、2.3 标 `重点深入`；该专题是第 6 版内容，由 26 秋授课版补入，第 7 版教材 4.1.2 只讲服务模型）；
-  - 有类编址（A/B/C/D/E 类）只在 26 秋授课版出现，v9.0 课件无——2.8 保留但讲法以考纲为准；
-  - 教材依据：复习手册 `review-ch4-6.html` 第 4 章 + 26 秋第 4 章课件（含例题）/ v9.0 第 4 章课件。
-- **本段与 s1 的关系**：并列；制作 s2 时从 `s1/` **复制**模板（`kit.py`、`shell_*.html`、`build_*.py`、`preview.py`、`script/build_script_doc.py`）到 `s2/` 内改名（`s1` → `s2`）后独立维护，允许分叉。
+- **定位**：速通视频的第 2 个知识段（s2），对应教材**第 4 章 网络层：数据平面**。与 s1 **并列的独立项目**：自己的目录、稿件、脚本副本、README / CHANGELOG / 标签，**不引用也不修改 s1 的任何文件**（模板从 s1 复制后改名独立维护）。
+- **覆盖内容**（手册 `review-ch4-6.html` 第 4 章，小节 4.1–4.9；另按 26 秋授课版补入虚电路 / 数据报专题）：
+  转发与路由（数据平面 / 控制平面）→ 虚电路网络（三要素 / 三阶段 / 逐跳换号）→ 数据报网络与 8 项对比（含 MPLS 角标）→ 路由器内部（输入端口 / 交换结构 / 输出端口；排队与调度只做了解）→ IPv4 首部与分片三字段 → 分片计算（MTU 1500；MTU 1000 算例）→ IPv4 编址与有类编址 → 子网 / 掩码 / CIDR（含 192.168.1.130/26 与 /24 聚合两道算例）→ 最长前缀匹配（含查表算例）→ 子网划分计算（借 3 位 8 个子网全表）→ DHCP 四步 → NAT（含 NAT 表走一遭算例）→ IPv6 与隧道 → 广义转发 / OpenFlow 流表 → 第 4 章易混点。
+- **考纲边界**：
+  - `4.2.3–4.2.5`（输出端口 / 排队 / 调度）**只做了解**：2.4 场景末尾一句带过（FCFS / 优先级 / WFQ）；
+  - `4.4.3` OpenFlow 具体例子 = 了解：2.15 明确标注「只做了解」，重点落在「匹配 + 动作」；
+  - **虚电路与数据报网络需深入**：2.2、2.3 标 `重点深入`（该专题为第 6 版内容，由 26 秋授课版补入；第 7 版 4.1.2 只讲服务模型）；
+  - 有类编址（A/B/C/D/E）只在 26 秋授课版出现，2.8 保留（考纲要求能判类别）。
+- **不做什么**：不含第 4 章以外的内容；成片 mp4 由 `render.py` 生成并放 GitHub Release，不入库。
 
-## 2. 当前状态与下一步
-
-- [x] 立项：目录、`README.md`、`CHANGELOG.md`、`script/s2_plan.json`（20 场景分镜计划）
-- [ ] 口播稿 / 字幕稿：`script/s2_script.json` → `script/s2-口播字幕稿.md`
-- [ ] 配音与时间轴：`build_tts.py` → `timing_s2.json` + `narration_s2.mp3`
-- [ ] 动画：`kit.py` + `scenes_*.py` + `shell_*.html` + `build_animation.py` → `animation.html`
-- [ ] 分镜预览：`preview.py` → `preview/scNN_<id>.png` + `build_storyboard.py` → `preview/index.html`
-- [ ] 成片渲染（后续）：`render.py` → mp4 + SRT → GitHub Release
-
-## 3. 目录结构（规划，与 s1 对齐）
+## 2. 目录结构
 
 ```
 s2/
 ├── README.md                      # 本文件
 ├── CHANGELOG.md                   # 本段版本记录（只记 s2）
+├── animation.html                 # 交互式动画成品页（20 场景，配音 / 字幕 / 可拖动进度条）
+├── narration_s2.mp3               # 整段配音（21:23，96 kbps）
+├── timing_s2.json                 # 时间轴：每场景 start / dur，每句 t / e / show
 ├── script/
-│   ├── s2_plan.json               # [已有] 分镜计划（自 docs/outline.json 拆出）
-│   ├── s2_script.json             # [待做] 唯一内容源（say / show / board / src / lv / sec + voice）
-│   ├── s2-口播字幕稿.md            # [待做] 人读稿
-│   └── build_script_doc.py        # [待做] json → md
-├── build_tts.py                   # [待做] → timing_s2.json + narration_s2.mp3
-├── build_animation.py             # [待做] → animation.html
-├── kit.py                         # [待做] 从 s1 复制
-├── scenes_*.py                    # [待做] 20 个场景函数（建议 scenes_a~e 分组）
-├── shell_head.html / shell_tail.html   # [待做] 从 s1 复制（含可拖动进度条）
-├── animation.html                 # [待做] 交互式动画成品页
-├── timing_s2.json                 # [待做] 时间轴
-├── narration_s2.mp3               # [待做] 整段配音
-├── preview.py / build_storyboard.py    # [待做] 从 s1 复制
+│   ├── s2_plan.json               # 立项时的 20 场景分镜计划（来源 docs/outline.json，保留备查）
+│   ├── s2_script.json             # 唯一内容源：20 场景 say / show / board / src / lv / sec + voice
+│   ├── s2-口播字幕稿.md            # 人读版：口播稿 ↔ 字幕稿逐句对照（由 json 渲染）
+│   └── build_script_doc.py        # json → md 渲染器
+├── build_tts.py                   # edge-tts 逐场景合成（带 6 次重试）→ 句级时间轴 → 拼整段 mp3
+├── build_animation.py             # scenes_all + 页面外壳 + 时间轴 → animation.html
+├── kit.py                         # SVG 工具（T / TL / R / chip / panel / arrow_path / box / card / table / checks …）
+├── scenes_all.py                  # 汇总 scenes_s2a / s2b / s2c 的 SCENES
+├── scenes_s2a.py                  # 场景 2.1 / 2.2 / 2.3 / 2.4 / 2.6 / 2.7 / 2.7a
+├── scenes_s2b.py                  # 场景 2.8 / 2.9 / 2.9a / 2.9b / 2.10 / 2.10a / 2.11
+├── scenes_s2c.py                  # 场景 2.12 / 2.13 / 2.13a / 2.14 / 2.15 / 2.16
+├── shell_head.html                # 页面外壳上半（样式 / defs / 背景 / 顶栏 / __SCENES__）
+├── shell_tail.html                # 页面外壳下半（字幕条 / 进度条 / 播放器脚本）
+├── preview.py                     # Playwright 取帧（逐场景 / #N / N:进度 / 全局秒）
+├── build_storyboard.py            # 预览帧 → preview/index.html 分镜总览
+├── render.py                      # 成片渲染：动画 + 配音 → render/s2.mp4（+ s2.srt），支持 --workers 并行
 └── preview/
-    ├── index.html                 # [待做] 分镜总览
-    └── scNN_<id>.png              # [待做] 20 张场景帧
+    ├── index.html                 # 分镜总览（20 张卡片）
+    └── sc01_2.1.png … sc20_2.16.png   # 20 张场景收尾帧（1920×1080）
 ```
 
-## 4. 分镜计划（20 场景，摘自 `docs/outline.json` 的 s2 段）
+> `audio/`（逐场景 mp3 / wav 缓存与 `_scenes.json`、`s2_full.wav`）与 `render/`（帧与分段 mp4）均为可重建缓存，已在 `.gitignore` 中。
 
-| 场景 id | 标题 | 手册小节 | 层次 | 计划时长 | 画面要点 |
-|---|---|---|---|---|---|
-| 2.1 | 转发 与 路由：数据平面 vs 控制平面 | 4.1 / 4.2 | 重点深入 | 75s | 路由器横切面：转发表查找（数据平面，纳秒）vs 路由选择（控制平面，秒级）；三种控制平面三卡并排 |
-| 2.2 | 虚电路网络：三部分、三阶段、逐跳换号 | 4.2 专题 | 重点深入 | 90s | VC 三要素（路径 / 沿途 VC 号 / 转发表）；呼叫建立→数据传输→拆除三阶段；VC 号 12→22→32→16 逐跳替换 |
-| 2.3 | 数据报网络 与 VC 九项对比 | 4.2 专题 | 重点深入 | 70s | 同一拓扑上两个分组走不同路径；VC vs 数据报 对比表逐行；MPLS ≠ 真 VC 角标 |
-| 2.4 | 路由器内部：输入端口与交换结构（排队/调度了解） | 4.3 | 考 / 了解 | 65s | 路由器方块图：输入端口（线路端接→数据链路→查找转发表→排队）→ 交换结构（经内存/经总线/经互联网络）→ 输出端口；排队位置与 HOL 阻塞、FCFS/WFQ 一句话带过 |
-| 2.6 | IP 数据报首部 与 分片三字段 | 4.4 | 考 | 85s | IPv4 首部 20 字节格：TTL / 协议 / 标识 / 标志 / 片偏移逐一注目；分片字段放大 |
-| 2.7 | 分片计算：MTU 1500 手算一遍 | 4.4 | 考 | 70s | 4000 字节数据报 → 3 片（1480/1480/1040）逐片算偏移（÷8）与标志位 |
-| 2.7a | 例：MTU 1000 时分片三连 | 手册 4.4 | 考 | 60s | 数据 2800 字节、MTU 1000 → 每片数据 ≤ 976（须为 8 的倍数）→ 976 / 976 / 848，偏移 0 / 122 / 244，MF = 1,1,0 |
-| 2.8 | IPv4 编址 与 有类编址 | 4.5 | 考 | 65s | 点分十进制 ↔ 32 位二进制；A/B/C/D/E 类首字节区间条 + 私有地址块 |
-| 2.9 | 子网、子网掩码 与 CIDR | 4.5 | 考 | 70s | 一个 /24 切两个子网；掩码按位与出网络地址；CIDR 前缀 → 主机数 2^(32-n)-2 |
-| 2.9a | 例：192.168.1.130/26 的网络地址与广播地址 | 手册 4.5 | 考 | 55s | 按位与得网络地址 192.168.1.128；广播地址 192.168.1.191；可用主机 62 台（129–190） |
-| 2.9b | 例：四条 /24 聚合成 CIDR 块 | 手册 4.5 | 考 | 50s | 10.0.0.0/24 ~ 10.0.3.0/24 → 共同前缀 22 位 → 10.0.0.0/22（含 1024 个地址） |
-| 2.10 | 最长前缀匹配：转发表查找 | 4.5 | 考 | 75s | 转发表多行前缀 + 目的地址逐行比对，三条都匹配→取最长前缀那条 |
-| 2.10a | 例：最长前缀匹配查一遍 | 手册 4.5 | 考 | 55s | 转发表：206.0.64.0/18→0、206.0.68.0/22→1、206.0.71.128/25→2、默认→3；目的 206.0.71.130 命中三条 → 取最长 /25 → 接口 2 |
-| 2.11 | 子网划分计算：借位、网络地址、广播地址 | 4.5 | 考 | 105s | 借 3 位 → 8 个子网；逐位展开求网络地址 / 广播地址 / 可用主机数；常错点红框（网络号、广播号不能用） |
-| 2.12 | DHCP：即插即用的四步 | 4.6 | 考 | 65s | DISCOVER → OFFER → REQUEST → ACK 广播/单播四箭头 + 租期与中继 |
-| 2.13 | NAT：私有地址如何上网 | 4.6 | 考 | 70s | NAT 表（WAN 侧 / LAN 侧）+ 外出改源端口、回包查表改回 的来回两趟 |
-| 2.13a | 例：NAT 表跟着一个包走一遭 | 手册 4.6 | 考 | 50s | 内网 10.0.0.1:3345 出网 → 改成 138.76.29.7:5001 并记入 NAT 表；回包 138.76.29.7:5001 查表改回 10.0.0.1:3345 |
-| 2.14 | IPv6 与 隧道 | 4.7 | 考 | 65s | IPv6 首部（固定 40 字节、无校验和/无可选）对比 IPv4；IPv6 包塞进 IPv4 载荷的隧道图 |
-| 2.15 | 广义转发：匹配+动作 与 OpenFlow 流表 | 4.8 | 考 | 70s | 基于目的/基于流 的匹配+动作表；OpenFlow 流表行（匹配字段/计数器/动作）；SDN 架构一句话、架构原则了解 |
-| 2.16 | 第 4 章易混点 | 4.9 | 考 | 55s | 易混点清单：转发≠路由、VC≠电路交换、分片偏移单位 8 字节、NAT 是 hack……逐条高亮 |
+## 3. 文件用途
 
-> 注 1：场景编号沿用全片大纲（原大纲无 `2.5`，直接 2.4 → 2.6），制作时**不重编号**，以保持与 `docs/outline.json` 及 `docs/分镜大纲.md` 对照一致。
-> 注 2：`script/s2_plan.json` 为机器可读版计划（同上表 + `chars` 字段）；实际制作时以 `s2_script.json` 为准，计划与成稿不一致时在 `CHANGELOG.md` 记明差异。
+| 文件 | 作用 | 属于哪一步 |
+|---|---|---|
+| `script/s2_script.json` | **唯一内容源**：20 场景 × (`id` `t` `src` `lv` `sec` `say[]` `show[]` `board`) + 顶层 `voice` / `chars_per_sec` | 内容 |
+| `script/s2-口播字幕稿.md` | 审稿用（只读产物；改内容改 json 后重跑 `script/build_script_doc.py`） | 内容 |
+| `build_tts.py` | edge-tts 逐场景合成（`WordBoundary` 对齐句起点；单场景最多重试 6 次）→ wav 拼接 → `timing_s2.json` + `narration_s2.mp3`；按 `say` 判定缓存，`python build_tts.py 5` 只重做第 5 场景 | 配音 / 时间轴 |
+| `timing_s2.json` / `narration_s2.mp3` | 时钟与整段配音，逐毫秒对齐（必须同一次 build_tts 生成） | 配音 / 时间轴 |
+| `kit.py` | SVG 工具：s1 基础函数 + 本段新增 `box`（居中块）/ `card`（左色条卡片）/ `table`（表格）/ `checks` / `hlbox` / `tone` / `sbox` / `arr` / `lab` | 动画 |
+| `scenes_s2a/b/c.py` | 20 个场景函数，各返回 `{static, items[, custom]}`；`items` 为 `(句索引, svg[, anim[, delay]])` | 动画 |
+| `shell_head.html` / `shell_tail.html` / `build_animation.py` | 页面外壳与拼装器（与 s1 同款交互：点击播放、进度条拖动、键盘微调；`?capture=1` 截图模式） | 动画（模板） |
+| `animation.html` | **最终交互页**（约 189 KB，单文件离线可用） | 成品 |
+| `preview.py` / `build_storyboard.py` / `preview/` | 取帧 → 20 张分镜帧 → 卡片墙总览 | 预览 |
+| `render.py` | 并行逐帧（JPEG → ffmpeg 分块编码 → concat → 合音轨）→ `render/s2.mp4` + `render/s2.srt`；`--workers` / `--fps` / `--crf` / `--scene N…` | 成片 |
 
-## 5. 制作约定（沿用 s1 规范）
+## 4. 各成果之间的关系
 
-- 内容只写进 `script/s2_script.json`（上游唯一）；`say` / `show` 逐句一一对应，`board` 写画面要点，`src` 写手册小节，`lv` 取 `考 / 重点深入 / 需了解 / 了解`。
-- 例题场景（id 带 `a` / `b` 后缀）单独成场，先给题面再给步骤（s1 的 1.2a / 1.4a / 1.5a / 1.8a / 1.12a 做法）。
-- 不卡死时长：重点场景放慢讲透，只做了解的一带而过；实际时长以配音为准。
-- 改稿后处理链：`s2_script.json` → `build_tts.py` → `build_animation.py` → `preview.py` → `build_storyboard.py`。
-- 所有改动以 `s2:` 前缀单独提交，只动 `s2/` 目录；版本标签 `s2-vX.Y.Z`（当前 `s2-v0.1.0`）。
+```
+script/s2_script.json（唯一内容源）
+   ├─ script/build_script_doc.py ──▶ script/s2-口播字幕稿.md（人读）
+   └─ build_tts.py（edge-tts 逐场景）──▶ timing_s2.json + narration_s2.mp3
+                                              │
+kit.py + scenes_s2a/b/c.py ─┐                 │
+shell_head/tail.html ───────┼─ build_animation.py ◀─┘
+                            └─▶ animation.html
+                                   ├─ preview.py ──▶ preview/scNN_<id>.png ── build_storyboard.py ──▶ preview/index.html
+                                   └─ render.py  ──▶ render/s2.mp4 + render/s2.srt（发 Release）
+```
 
-## 6. 变更记录
+- **单一上游**：改内容只改 `script/s2_script.json` → `build_tts.py` → `build_animation.py` → `preview.py`（→ `build_storyboard.py`）。
+- **时钟对齐**：`animation.html` 内 `TIMING` = `timing_s2.json` 裁剪版（`id/t/start/dur/sents{t,e,show}`）；`render.py` 按 `timing_s2.json` 的 `total` 逐帧推进。
+- **渲染一致性**：`render.py` 用 `animation.html?capture=1`，与 `preview.py` 同一截图模式（滑块、气泡隐藏）。
 
-见 [CHANGELOG.md](CHANGELOG.md)。仓库规范见 [../README.md](../README.md)。
+## 5. 使用与构建
+
+**依赖**：Python 3.10+；`edge-tts`；`imageio-ffmpeg`；`playwright`（本机 Edge，`channel='msedge'`）。
+
+```bash
+cd s2
+python script/build_script_doc.py    # 可选：刷新人读稿
+python build_tts.py                  # 配音 + 时间轴（缓存命中跳过；单场景重做：python build_tts.py 5）
+python build_animation.py            # → animation.html
+python preview.py                    # 20 张分镜帧（#N / N:0.5 / 300 三种参数）
+python build_storyboard.py           # → preview/index.html
+python render.py --workers 10        # 成片 → render/s2.mp4（+ s2.srt），渲染完自动清分块
+```
+
+**观看 / 操作**：与 s1 相同 —— 点画面播放 / 暂停；点击或拖动进度条跳转；悬停看时间；`←` `→` ±5 s（Shift ±30 s）；空格播放 / 暂停。
+
+## 6. 场景一览（20 个）
+
+| # | 场景 id | 标题 | 手册小节 | 层次 | 起始 | 时长 s |
+|---:|---|---|---|---|---|---:|
+| 01 | 2.1 | 转发 与 路由：数据平面 vs 控制平面 | 4.1 / 4.2 | 重点深入 | 0:00 | 53.9 |
+| 02 | 2.2 | 虚电路网络：三要素、三阶段、逐跳换号 | 4.2 专题 | 重点深入 | 0:53 | 67.8 |
+| 03 | 2.3 | 数据报网络 与 VC 对比 | 4.2 专题 | 重点深入 | 2:01 | 76.2 |
+| 04 | 2.4 | 路由器内部：输入端口、交换结构、输出端口 | 4.3 | 考 / 了解 | 3:17 | 61.1 |
+| 05 | 2.6 | IPv4 首部 与 分片三字段 | 4.4 | 考 | 4:18 | 73.8 |
+| 06 | 2.7 | 分片计算：MTU 1500 手算一遍 | 4.4 | 考 | 5:32 | 82.8 |
+| 07 | 2.7a | 例：MTU 1000 时分片三连 | 手册 4.4 | 考 | 6:55 | 52.2 |
+| 08 | 2.8 | IPv4 编址 与 有类编址 | 4.5 | 考 | 7:47 | 76.2 |
+| 09 | 2.9 | 子网、子网掩码 与 CIDR | 4.5 | 考 | 9:04 | 72.6 |
+| 10 | 2.9a | 例：192.168.1.130/26 的网络地址与广播地址 | 手册 4.5 | 考 | 10:16 | 48.6 |
+| 11 | 2.9b | 例：四条 /24 聚合成 CIDR 块 | 手册 4.5 | 考 | 11:05 | 47.7 |
+| 12 | 2.10 | 最长前缀匹配：转发表查找 | 4.5 | 考 | 11:52 | 56.9 |
+| 13 | 2.10a | 例：最长前缀匹配查一遍 | 手册 4.5 | 考 | 12:49 | 62.7 |
+| 14 | 2.11 | 子网划分计算：借位、网络地址、广播地址 | 4.5 | 考 | 13:52 | 102.3 |
+| 15 | 2.12 | DHCP：即插即用的四步 | 4.6 | 考 | 15:34 | 57.7 |
+| 16 | 2.13 | NAT：私有地址如何上网 | 4.6 | 考 | 16:32 | 64.3 |
+| 17 | 2.13a | 例：NAT 表跟着一个包走一遭 | 手册 4.6 | 考 | 17:36 | 50.8 |
+| 18 | 2.14 | IPv6 与 隧道 | 4.7 | 考 | 18:27 | 60.5 |
+| 19 | 2.15 | 广义转发：匹配 + 动作 与 OpenFlow 流表 | 4.4 | 考 | 19:28 | 63.9 |
+| 20 | 2.16 | 第 4 章易混点 | 4.9 | 考 | 20:31 | 51.7 |
+| | | **合计** | | | | **1283.6（21:23）** |
+
+> 说明：编号沿用分镜大纲（大纲无 `2.5`），故 id 为 2.1–2.4、2.6–2.16，另含 5 个算例场景（2.7a / 2.9a / 2.9b / 2.10a / 2.13a）。
+
+## 7. 约束与约定
+
+- 改稿只改 `script/s2_script.json`；改完依次重跑 `build_tts.py` → `build_animation.py` → `preview.py` → `build_storyboard.py`（→ `render.py`）。
+- `animation.html` 由 `build_animation.py` 覆盖生成，**不要手改**；场景元素出现时刻 = 该句起点 + `data-delay` + 1 s 渐入。
+- 视觉规范沿用 s1：画布 1920×1080；舞台 `translate(0,270)`；字幕条 y 888–1006；进度条 y 1034；字幕每行 ≤ 44 全角单位。
+- 本段与 s1 模板同源但**独立维护**：修 s2 的 `kit.py` / `shell_*.html` 不要去改 s1（反之亦然），需要时手工同步。
+
+## 8. 变更记录
+
+见 [CHANGELOG.md](CHANGELOG.md)（当前 `v1.0.0`）。仓库全局规范见 [../README.md](../README.md)。
