@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>计算机网络 · 速通 s0 · 开场</title>
+<style>
+  html,body{margin:0;padding:0;background:#f6f8fb}
+  body{width:1920px;height:1080px;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+  svg{display:block}
+  .it{transform-box:fill-box;transform-origin:center}
+  text{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#dbe4f0"/>
+    </pattern>
+    <radialGradient id="gBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#17212e" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#17212e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="#f6f8fb"/>
+  <circle cx="1800" cy="60" r="420" fill="url(#gBlue)"/>
+  <circle cx="80" cy="1060" r="400" fill="url(#gTeal)"/>
+  <rect width="1920" height="1080" fill="url(#dots)" opacity=".85"/>
+
+  <!-- 顶栏 -->
+  <g>
+    <rect x="120" y="33" width="14" height="14" rx="4" fill="#2563eb"/>
+    <text x="146" y="48" font-size="20" font-weight="600" fill="#7d8a9b">计算机网络 · 期末速通</text>
+    <text x="1800" y="48" font-size="20" fill="#7d8a9b" text-anchor="end">第 0 段 · 开场 ｜ 课程地图</text>
+    <line x1="120" y1="76" x2="1800" y2="76" stroke="#e4eaf2" stroke-width="2"/>
+  </g>
+
+<g class="sc" id="sc1" style="display:none"><g class="head"><rect x="120" y="96" width="150" height="36" rx="18" fill="#e8f0fe"/><text x="195" y="121" font-size="18" font-weight="700" fill="#2563eb" text-anchor="middle">场景 01 / 1</text><text x="286" y="121" font-size="18" font-weight="600" fill="#7d8a9b">开场</text><rect x="351" y="101" width="51" height="26" rx="13" fill="#e8f0fe"/><text x="376" y="120" font-size="15" font-weight="700" fill="#2563eb" text-anchor="middle">考</text><text x="120" y="200" font-size="52" font-weight="800" fill="#17212e" letter-spacing="0.5">一小时速通 · 开场</text><text x="1800" y="222" font-size="132" font-weight="800" fill="#e4ecf8" text-anchor="end">01</text></g><g class="vis" transform="translate(0,270)"><g class="it" data-at="0" data-anim="pop" data-delay="0" opacity="0"><text x="140" y="92" font-size="78" font-weight="800" fill="#17212e" letter-spacing="1" >计算机网络 · 期末速通</text><text x="144" y="140" font-size="26" font-weight="600" fill="#7d8a9b" >第 3 章 UDP / TCP 补充  ·  第 4 章 数据平面  ·  第 5 章 控制平面  ·  第 6 章 链路层</text><rect x="1428" y="46" width="226.4" height="40" rx="20.0" fill="#e8f0fe" /><text x="1541.2" y="73.2" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle" >2026 秋 · 期末复习</text></g><g class="it" data-at="1" data-anim="fade" data-delay="0" opacity="0"><rect x="140" y="168" width="1640" height="62" rx="16" fill="#e8f0fe" stroke="#bfd3ff" stroke-width="2" /><text x="172" y="208" font-size="24" font-weight="700" fill="#2563eb" >考试范围：前六章 ｜ 本片覆盖：第 3 章 UDP / TCP 补充 + 第 4、5、6 章 ｜ 第 1、2 章不单独讲</text></g><g class="it" data-at="2" data-anim="fade" data-delay="0.15" opacity="0"><rect x="140" y="286" width="296" height="168" rx="18" fill="#ffffff" stroke="#bfd3ff" stroke-width="2.5" /><rect x="162" y="308" width="52" height="30" rx="15" fill="#2563eb" /><text x="188" y="329" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle" >s1</text><text x="162" y="382" font-size="27" font-weight="800" fill="#17212e" >UDP / TCP 补充</text><text x="162" y="420" font-size="18" font-weight="600" fill="#7d8a9b" >第 3 章 · 19 场景 · 20:06</text><line x1="442" y1="370" x2="460.0" y2="370.0" stroke="#a3b0c2" stroke-width="3" stroke-linecap="round"/><polygon points="470.0,370.0 460.0,376.2 460.0,363.8" fill="#a3b0c2"/></g><g class="it" data-at="3" data-anim="fade" data-delay="0.15" opacity="0"><rect x="476" y="286" width="296" height="168" rx="18" fill="#ffffff" stroke="#a7e3d9" stroke-width="2.5" /><rect x="498" y="308" width="52" height="30" rx="15" fill="#0d9488" /><text x="524" y="329" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle" >s2</text><text x="498" y="382" font-size="27" font-weight="800" fill="#17212e" >网络层：数据平面</text><text x="498" y="420" font-size="18" font-weight="600" fill="#7d8a9b" >第 4 章 · 20 场景</text><line x1="778" y1="370" x2="796.0" y2="370.0" stroke="#a3b0c2" stroke-width="3" stroke-linecap="round"/><polygon points="806.0,370.0 796.0,376.2 796.0,363.8" fill="#a3b0c2"/></g><g class="it" data-at="4" data-anim="fade" data-delay="0.15" opacity="0"><rect x="812" y="286" width="296" height="168" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="2.5" /><rect x="834" y="308" width="52" height="30" rx="15" fill="#7c3aed" /><text x="860" y="329" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle" >s3</text><text x="834" y="382" font-size="27" font-weight="800" fill="#17212e" >网络层：控制平面</text><text x="834" y="420" font-size="18" font-weight="600" fill="#7d8a9b" >第 5 章 · 12 场景</text><line x1="1114" y1="370" x2="1132.0" y2="370.0" stroke="#a3b0c2" stroke-width="3" stroke-linecap="round"/><polygon points="1142.0,370.0 1132.0,376.2 1132.0,363.8" fill="#a3b0c2"/><rect x="1148" y="286" width="296" height="168" rx="18" fill="#ffffff" stroke="#f0c36a" stroke-width="2.5" /><rect x="1170" y="308" width="52" height="30" rx="15" fill="#b45309" /><text x="1196" y="329" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle" >s4</text><text x="1170" y="382" font-size="27" font-weight="800" fill="#17212e" >链路层与局域网</text><text x="1170" y="420" font-size="18" font-weight="600" fill="#7d8a9b" >第 6 章 · 14 场景</text><line x1="1450" y1="370" x2="1468.0" y2="370.0" stroke="#a3b0c2" stroke-width="3" stroke-linecap="round"/><polygon points="1478.0,370.0 1468.0,376.2 1468.0,363.8" fill="#a3b0c2"/></g><g class="it" data-at="5" data-anim="fade" data-delay="0.2" opacity="0"><rect x="1484" y="286" width="296" height="168" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5" /><rect x="1506" y="308" width="52" height="30" rx="15" fill="#64748b" /><text x="1532" y="329" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle" >s5</text><text x="1506" y="382" font-size="27" font-weight="800" fill="#17212e" >收尾：复习地图</text><text x="1506" y="420" font-size="18" font-weight="600" fill="#7d8a9b" >高频计算点 · 结束卡</text><rect x="140" y="482" width="1640" height="52" rx="16" fill="#ffffff" stroke="#e4eaf2" stroke-width="2" /><text x="172" y="516" font-size="22" font-weight="600" fill="#475569" >看法建议：按 s1 → s5 顺序看；重点场景放慢讲、配例题带算；每段结尾有「易混点」清单，考前直接翻</text></g></g></g>
+  <!-- 字幕条 -->
+  <g id="subbar">
+    <rect x="120" y="888" width="1680" height="118" rx="20" fill="#ffffff" stroke="#e4eaf2" stroke-width="2" filter="url(#shadowSm)"/>
+    <rect x="120" y="888" width="10" height="118" rx="5" fill="#2563eb"/>
+    <text id="sceneNo" x="1760" y="918" font-size="17" font-weight="600" fill="#a3b0c2" text-anchor="end">01 / 19</text>
+    <g id="subs"></g>
+  </g>
+
+  <!-- 进度与页脚（#seek：可点击 / 拖动跳转） -->
+  <g id="seek" style="cursor:pointer;touch-action:none">
+    <line x1="120" y1="1034" x2="1800" y2="1034" stroke="#e4eaf2" stroke-width="5" stroke-linecap="round"/>
+    <rect id="progFill" x="120" y="1031.5" width="0" height="5" rx="2.5" fill="#2563eb"/>
+    <circle id="knob" cx="120" cy="1034" r="8" fill="#ffffff" stroke="#2563eb" stroke-width="3.5"/>
+    <rect id="seekHit" x="100" y="1004" width="1720" height="60" fill="transparent" pointer-events="all"/>
+    <g id="seekTip" opacity="0" pointer-events="none">
+      <rect x="-37" y="1000" width="74" height="27" rx="7" fill="#17212e"/>
+      <text id="seekTipTx" x="0" y="1019" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="Consolas,'Cascadia Code',monospace">00:00</text>
+    </g>
+  </g>
+  <text id="tcode" x="120" y="1066" font-size="18" fill="#7d8a9b" font-family="Consolas,'Cascadia Code',monospace">00:00 / 00:00</text>
+  <text x="1800" y="1066" font-size="18" fill="#7d8a9b" text-anchor="end">点击画面 播放/暂停 · 点击或拖动进度条 跳转 · ← → 微调 · 云希 -10Hz</text>
+</svg>
+
+<script>
+(function(){
+  const TIMING = {"total":47.998,"scenes":[{"id":"0.1","t":"一小时速通 · 开场","start":0.0,"dur":47.998,"sents":[{"t":0.55,"e":8.1,"show":"欢迎！本片只讲考试范围内的前六章重点，按 s1 → s5 五段推进"},{"t":8.1,"e":15.375,"show":"第 1 章概述、第 2 章物理层跳过；从第 3 章 UDP / TCP 补充开始"},{"t":15.375,"e":23.387,"show":"第 4 章 数据平面：转发与路由、虚电路 / 数据报、IP 分片、子网、NAT"},{"t":23.387,"e":34.375,"show":"第 5 章 控制平面：Dijkstra / DV、OSPF、BGP；第 6 章 链路层：CRC、CSMA/CD、ARP"},{"t":34.375,"e":40.225,"show":"五段：s1 UDP/TCP → s2 第 4 章 → s3 第 5 章 → s4 第 6 章 → s5 收尾"},{"t":40.225,"e":47.298,"show":"重点放慢 + 配例题；每段结尾有易混点清单。建议按顺序看，开始吧"}]}]};
+  const CUSTOM = [null];
+  const TOTAL = 48.00;
+  const SC = TIMING.scenes;
+  const N = SC.length;
+  let acc = 0;
+  SC.forEach((s,i)=>{ s.g = acc; s.i = i; acc += s.dur; });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const clamp = (x,a,b)=> x<a?a:(x>b?b:x);
+  const ease = t => t<=0?0:(t>=1?1:(t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2));
+  const g = id => document.getElementById(id);
+  const E = ease;
+  const cl = clamp;
+
+  const scenes = SC.map((s,i)=>{
+    const el = $('sc'+(i+1));
+    const items = Array.from(el.querySelectorAll('.it')).map(it=>({
+      el: it, at: +it.dataset.at, anim: it.dataset.anim||'fade', delay: +(it.dataset.delay||0),
+      val: null
+    }));
+    return {el, items};
+  });
+
+  function paintItem(it, lt, S){
+    const t0 = S[it.at] !== undefined ? S[it.at] : 0;
+    const dur = it.anim==='draw' ? 0.9 : (it.anim==='bar' ? 0.8 : 0.45);
+    const p = ease(clamp((lt - t0 - it.delay + 0.12)/dur, 0, 1));
+    if (p === it.val) return;
+    it.val = p;
+    if (it.anim === 'draw'){
+      it.el.style.strokeDasharray = '1 1';
+      it.el.style.strokeDashoffset = (1-p).toFixed(4);
+      it.el.style.opacity = p>0 ? 1 : 0;
+    } else if (it.anim === 'bar'){
+      it.el.style.opacity = p>0 ? 1 : 0;
+      it.el.setAttribute('width', (+it.el.dataset.w * p).toFixed(1));
+    } else {
+      it.el.style.opacity = p.toFixed(3);
+      if (it.anim === 'pop') it.el.style.transform = 'scale(' + (0.9+0.1*p).toFixed(4) + ')';
+      else if (it.anim === 'left') it.el.style.transform = 'translateX(' + (-20*(1-p)).toFixed(2) + 'px)';
+      else it.el.style.transform = 'translateY(' + (12*(1-p)).toFixed(2) + 'px)';
+    }
+  }
+
+  // ---------- 字幕 ----------
+  function wlen(ch){ return ch.charCodeAt(0) > 127 ? 1 : 0.55; }
+  function wrapShow(s){
+    const MAX = 44; const out=[]; let cur='';
+    for (let i=0;i<s.length;i++){
+      const ch = s[i];
+      let w = 0; for (const c of cur) w += wlen(c);
+      if (w + wlen(ch) > MAX && cur.length){
+        let cut = -1;
+        for (let j=cur.length-1;j>=Math.max(0,cur.length-10);j--){
+          if ('，。；、：,;'.indexOf(cur[j]) >= 0){ cut = j+1; break; }
+        }
+        if (cut > 0 && cut >= cur.length-10){ out.push(cur.slice(0,cut)); cur = cur.slice(cut); }
+        else { out.push(cur); cur=''; }
+      }
+      cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  const subsEl = $('subs');
+  const SUBS = [];
+  SC.forEach((s)=>{
+    s.sents.forEach((se)=>{
+      const lines = wrapShow(se.show);
+      const L = lines.length;
+      let fs, y0, dy;
+      if (L <= 1){ fs=31; y0=958; dy=0; }
+      else if (L === 2){ fs=30; y0=932; dy=46; }
+      else { fs=25; y0=917; dy=34; }
+      const g = document.createElementNS(NS,'g'); g.setAttribute('opacity','0');
+      lines.forEach((ln,i)=>{
+        const t = document.createElementNS(NS,'text');
+        t.setAttribute('x','168'); t.setAttribute('y', String(y0 + i*dy));
+        t.setAttribute('font-size', String(fs)); t.setAttribute('font-weight','500'); t.setAttribute('fill','#17212e');
+        t.textContent = ln; g.appendChild(t);
+      });
+      subsEl.appendChild(g);
+      SUBS.push({el:g, t0: s.g + se.t, t1: s.g + se.e, a:-1});
+    });
+  });
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec/60), s = sec%60;
+    return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+
+  function setTime(t){
+    t = clamp(t, 0, TOTAL);
+    let idx = 0;
+    for (let i=0;i<N;i++) if (t >= SC[i].g - 0.0001) idx = i;
+    for (let i=0;i<N;i++){
+      const s = scenes[i];
+      if (i === idx){
+        if (s.el.style.display === 'none') s.el.style.display = 'inline';
+        const local = t - SC[i].g;
+        const pin = ease(clamp(local/0.30,0,1));
+        const pout = ease(clamp((SC[i].dur - local)/0.28,0,1));
+        s.el.style.opacity = Math.min(pin, pout).toFixed(3);
+        const S = SC[i].sents.map(x=>x.t);
+        const items = s.items;
+        for (let k=0;k<items.length;k++) paintItem(items[k], local, S);
+        const fn = CUSTOM[i];
+        if (fn) fn(local, S, t);
+      } else if (s.el.style.display !== 'none'){
+        s.el.style.display = 'none';
+      }
+    }
+    for (let i=0;i<SUBS.length;i++){
+      const u = SUBS[i];
+      let a = 0;
+      if (t >= u.t0 - 0.06 && t < u.t1 + 0.02){
+        const ai = ease(clamp((t - u.t0 + 0.06)/0.14, 0, 1));
+        const ao = ease(clamp((u.t1 - 0.02 - t)/0.10, 0, 1));
+        a = Math.min(ai, ao);
+      }
+      if (a !== u.a){ u.a = a; u.el.setAttribute('opacity', a.toFixed(3)); }
+    }
+    const kx = 120 + 1680 * clamp(t/TOTAL,0,1);
+    $('progFill').setAttribute('width', (kx - 120).toFixed(1));
+    $('knob').setAttribute('cx', kx.toFixed(1));
+    $('tcode').textContent = fmt(t) + ' / ' + fmt(TOTAL);
+    $('sceneNo').textContent = String(idx+1).padStart(2,'0') + ' / ' + N;
+  }
+
+  window.setTime = setTime;
+  window.DUR = TOTAL;
+  window.SCENES = SC;
+
+  const params = new URLSearchParams(location.search);
+  const CAPTURE = params.has('capture');
+  const au = CAPTURE ? null : new Audio('narration_s0.mp3');
+  let playing = false, raf = null, pendingSeek = null;
+
+  function setAudioTime(t){
+    if (!au) return;
+    if (au.readyState >= 1) au.currentTime = clamp(t, 0, TOTAL);
+    else pendingSeek = t;
+  }
+  function startPlay(from){
+    if (!au) return;
+    if (from !== undefined) setAudioTime(from);
+    else if (pendingSeek !== null && au.readyState >= 1){ au.currentTime = pendingSeek; pendingSeek = null; }
+    au.play().then(()=>{ playing = true; raf = requestAnimationFrame(tick); }).catch(()=>{});
+  }
+  function pausePlay(){
+    if (!au) return;
+    au.pause(); playing = false; cancelAnimationFrame(raf);
+  }
+  function tick(){
+    if (!playing) return;
+    const t = au.currentTime;
+    if (au.ended || t >= TOTAL){ playing = false; setTime(TOTAL); return; }
+    setTime(t); raf = requestAnimationFrame(tick);
+  }
+  function togglePlay(){
+    if (!au) return;
+    if (playing){ pausePlay(); return; }
+    if (au.currentTime >= TOTAL - 0.05 || au.ended){ setAudioTime(0); setTime(0); }
+    startPlay();
+  }
+
+  // ---------- 进度条：点击跳转 / 拖动预览 ----------
+  const seek = $('seek'), knob = $('knob'), tip = $('seekTip'), tipTx = $('seekTipTx');
+  let dragging = false, wasPlaying = false, dragT = 0;
+
+  function xToTime(clientX){
+    const svg = $('scene');
+    let vx = clientX;
+    const ctm = svg.getScreenCTM();
+    if (ctm && ctm.a) vx = (clientX - ctm.e) / ctm.a;
+    return clamp((vx - 120) / 1680, 0, 1) * TOTAL;
+  }
+  function showTip(t, clientX){
+    const svg = $('scene');
+    let vx = clientX;
+    const ctm = svg.getScreenCTM();
+    if (ctm && ctm.a) vx = (clientX - ctm.e) / ctm.a;
+    vx = clamp(vx, 160, 1760);
+    tipTx.textContent = fmt(t);
+    tip.setAttribute('transform', 'translate(' + vx.toFixed(1) + ',0)');
+    tip.setAttribute('opacity', '1');
+  }
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    knob.setAttribute('r', '8');
+    tip.setAttribute('opacity', '0');
+    setAudioTime(dragT);
+    if (wasPlaying) startPlay(dragT);
+  }
+  if (seek){
+    seek.addEventListener('pointerdown', (e)=>{
+      if (CAPTURE) return;
+      e.preventDefault(); e.stopPropagation();
+      dragging = true; wasPlaying = playing;
+      if (playing) pausePlay();
+      try { seek.setPointerCapture(e.pointerId); } catch(_){}
+      knob.setAttribute('r', '11');
+      dragT = xToTime(e.clientX);
+      setTime(dragT); showTip(dragT, e.clientX);
+    });
+    seek.addEventListener('pointermove', (e)=>{
+      if (CAPTURE) return;
+      if (dragging){
+        dragT = xToTime(e.clientX);
+        setTime(dragT); showTip(dragT, e.clientX);
+      } else {
+        showTip(xToTime(e.clientX), e.clientX);
+      }
+    });
+    seek.addEventListener('pointerup', endDrag);
+    seek.addEventListener('pointercancel', endDrag);
+    seek.addEventListener('pointerleave', ()=>{ if (!dragging) tip.setAttribute('opacity', '0'); });
+  }
+
+  // ---------- 键盘：空格播放/暂停，← → 微调 5 s ----------
+  document.addEventListener('keydown', (e)=>{
+    if (CAPTURE) return;
+    if (e.key === ' '){ e.preventDefault(); togglePlay(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      const d = e.key === 'ArrowLeft' ? -5 : 5;
+      const step = e.shiftKey ? 30 : d;
+      const nt = clamp((playing ? au.currentTime : lastT) + step, 0, TOTAL);
+      setTime(nt); setAudioTime(nt);
+      if (playing){ au.pause(); playing = false; cancelAnimationFrame(raf); startPlay(nt); }
+    }
+  });
+
+  let lastT = 0;
+  const _setTime = setTime;
+  setTime = function(t){ lastT = clamp(t, 0, TOTAL); _setTime(t); };
+  window.setTime = setTime;
+
+  if (CAPTURE){
+    knob.style.display = 'none';
+    tip.style.display = 'none';
+    setTime(0);
+  } else {
+    document.addEventListener('click', (e)=>{
+      if (e.target && e.target.closest && e.target.closest('#seek')) return;
+      togglePlay();
+    });
+    au.addEventListener('ended', ()=>{ playing = false; setTime(TOTAL); });
+    au.addEventListener('loadedmetadata', ()=>{
+      if (pendingSeek !== null){ au.currentTime = pendingSeek; pendingSeek = null; }
+    });
+    setTime(0);
+  }
+})();
+</script>
+</body>
+</html>
