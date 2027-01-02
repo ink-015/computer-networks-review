@@ -6,7 +6,7 @@
 ## [2027-01-02]
 
 ### Changed
-- `README.md` 各段状态总览：`s0` → 已发布（`0:48`，`s0-v1.0.0`）、`s2` → 已发布（`21:23`，`s2-v1.0.0`）；详见 `s0/CHANGELOG.md`、`s2/CHANGELOG.md`。`root:`
+- `README.md` 各段状态总览：`s0` → 已发布（`0:48`，`s0-v1.0.0`）、`s2` → 已发布（`21:23`，`s2-v1.0.0`）、`s3` → 已发布（`14:20`，`s3-v1.0.0`）；详见 `s0/CHANGELOG.md`、`s2/CHANGELOG.md`、`s3/CHANGELOG.md`。`root:`
 
 
 ### Added
