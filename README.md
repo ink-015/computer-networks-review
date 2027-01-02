@@ -25,6 +25,13 @@
 
 **状态口径**（只前进，不回退）：`未立项` → `已立项`（README + CHANGELOG + 分镜计划）→ `稿定`（`sN_script.json` 定稿）→ `已配音`（`timing_sN.json` + `narration_sN.mp3`）→ `已出动画`（`animation.html` + 预览帧）→ `已发布`（打 `sN-vX.Y.Z` 标签）。
 
+### 成片（2027-01-02）
+
+- 六段均已用各段 `render.py`（无头 Edge 逐帧 + ffmpeg 分块 libx264 CRF20 / `yuv420p` tv range / 24 fps，AAC 128k）渲染为 `sN/render/sN.mp4` + `sN.srt`（`s*/render/` 已忽略，不入库）。
+- 已按 **s0 → s1 → s2 → s3 → s4 → s5** 以 concat demuxer `-c copy` 无损拼接为总片：`速通视频/计算机网络期末速通-总片.mp4`（**01:16:09.77** / 109,674 帧 / 1920×1080 / 415 MB，`-movflags +faststart`），全片解码检查零错误。
+- 合并字幕：`速通视频/计算机网络期末速通-总片.srt`（561 条，六段时码按各段时长偏移后重编号）。
+- 单段时长：s0 0:48 ｜ s1 20:06 ｜ s2 21:24 ｜ s3 14:20 ｜ s4 18:31 ｜ s5 1:01（合计 76:10）。
+
 ## 3. 目录结构
 
 ```
