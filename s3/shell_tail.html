@@ -1,0 +1,287 @@
+  <!-- 字幕条 -->
+  <g id="subbar">
+    <rect x="120" y="888" width="1680" height="118" rx="20" fill="#ffffff" stroke="#e4eaf2" stroke-width="2" filter="url(#shadowSm)"/>
+    <rect x="120" y="888" width="10" height="118" rx="5" fill="#2563eb"/>
+    <text id="sceneNo" x="1760" y="918" font-size="17" font-weight="600" fill="#a3b0c2" text-anchor="end">01 / 19</text>
+    <g id="subs"></g>
+  </g>
+
+  <!-- 进度与页脚（#seek：可点击 / 拖动跳转） -->
+  <g id="seek" style="cursor:pointer;touch-action:none">
+    <line x1="120" y1="1034" x2="1800" y2="1034" stroke="#e4eaf2" stroke-width="5" stroke-linecap="round"/>
+    <rect id="progFill" x="120" y="1031.5" width="0" height="5" rx="2.5" fill="#2563eb"/>
+    <circle id="knob" cx="120" cy="1034" r="8" fill="#ffffff" stroke="#2563eb" stroke-width="3.5"/>
+    <rect id="seekHit" x="100" y="1004" width="1720" height="60" fill="transparent" pointer-events="all"/>
+    <g id="seekTip" opacity="0" pointer-events="none">
+      <rect x="-37" y="1000" width="74" height="27" rx="7" fill="#17212e"/>
+      <text id="seekTipTx" x="0" y="1019" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="Consolas,'Cascadia Code',monospace">00:00</text>
+    </g>
+  </g>
+  <text id="tcode" x="120" y="1066" font-size="18" fill="#7d8a9b" font-family="Consolas,'Cascadia Code',monospace">00:00 / 00:00</text>
+  <text x="1800" y="1066" font-size="18" fill="#7d8a9b" text-anchor="end">点击画面 播放/暂停 · 点击或拖动进度条 跳转 · ← → 微调 · 云希 -10Hz</text>
+</svg>
+
+<script>
+(function(){
+  const TIMING = __TIMING__;
+  const CUSTOM = [__CUSTOM__];
+  const TOTAL = __TOTAL__;
+  const SC = TIMING.scenes;
+  const N = SC.length;
+  let acc = 0;
+  SC.forEach((s,i)=>{ s.g = acc; s.i = i; acc += s.dur; });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const clamp = (x,a,b)=> x<a?a:(x>b?b:x);
+  const ease = t => t<=0?0:(t>=1?1:(t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2));
+  const g = id => document.getElementById(id);
+  const E = ease;
+  const cl = clamp;
+
+  const scenes = SC.map((s,i)=>{
+    const el = $('sc'+(i+1));
+    const items = Array.from(el.querySelectorAll('.it')).map(it=>({
+      el: it, at: +it.dataset.at, anim: it.dataset.anim||'fade', delay: +(it.dataset.delay||0),
+      val: null
+    }));
+    return {el, items};
+  });
+
+  function paintItem(it, lt, S){
+    const t0 = S[it.at] !== undefined ? S[it.at] : 0;
+    const dur = it.anim==='draw' ? 0.9 : (it.anim==='bar' ? 0.8 : 0.45);
+    const p = ease(clamp((lt - t0 - it.delay + 0.12)/dur, 0, 1));
+    if (p === it.val) return;
+    it.val = p;
+    if (it.anim === 'draw'){
+      it.el.style.strokeDasharray = '1 1';
+      it.el.style.strokeDashoffset = (1-p).toFixed(4);
+      it.el.style.opacity = p>0 ? 1 : 0;
+    } else if (it.anim === 'bar'){
+      it.el.style.opacity = p>0 ? 1 : 0;
+      it.el.setAttribute('width', (+it.el.dataset.w * p).toFixed(1));
+    } else {
+      it.el.style.opacity = p.toFixed(3);
+      if (it.anim === 'pop') it.el.style.transform = 'scale(' + (0.9+0.1*p).toFixed(4) + ')';
+      else if (it.anim === 'left') it.el.style.transform = 'translateX(' + (-20*(1-p)).toFixed(2) + 'px)';
+      else it.el.style.transform = 'translateY(' + (12*(1-p)).toFixed(2) + 'px)';
+    }
+  }
+
+  // ---------- 字幕 ----------
+  function wlen(ch){ return ch.charCodeAt(0) > 127 ? 1 : 0.55; }
+  function wrapShow(s){
+    const MAX = 44; const out=[]; let cur='';
+    for (let i=0;i<s.length;i++){
+      const ch = s[i];
+      let w = 0; for (const c of cur) w += wlen(c);
+      if (w + wlen(ch) > MAX && cur.length){
+        let cut = -1;
+        for (let j=cur.length-1;j>=Math.max(0,cur.length-10);j--){
+          if ('，。；、：,;'.indexOf(cur[j]) >= 0){ cut = j+1; break; }
+        }
+        if (cut > 0 && cut >= cur.length-10){ out.push(cur.slice(0,cut)); cur = cur.slice(cut); }
+        else { out.push(cur); cur=''; }
+      }
+      cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  const subsEl = $('subs');
+  const SUBS = [];
+  SC.forEach((s)=>{
+    s.sents.forEach((se)=>{
+      const lines = wrapShow(se.show);
+      const L = lines.length;
+      let fs, y0, dy;
+      if (L <= 1){ fs=31; y0=958; dy=0; }
+      else if (L === 2){ fs=30; y0=932; dy=46; }
+      else { fs=25; y0=917; dy=34; }
+      const g = document.createElementNS(NS,'g'); g.setAttribute('opacity','0');
+      lines.forEach((ln,i)=>{
+        const t = document.createElementNS(NS,'text');
+        t.setAttribute('x','168'); t.setAttribute('y', String(y0 + i*dy));
+        t.setAttribute('font-size', String(fs)); t.setAttribute('font-weight','500'); t.setAttribute('fill','#17212e');
+        t.textContent = ln; g.appendChild(t);
+      });
+      subsEl.appendChild(g);
+      SUBS.push({el:g, t0: s.g + se.t, t1: s.g + se.e, a:-1});
+    });
+  });
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec/60), s = sec%60;
+    return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+
+  function setTime(t){
+    t = clamp(t, 0, TOTAL);
+    let idx = 0;
+    for (let i=0;i<N;i++) if (t >= SC[i].g - 0.0001) idx = i;
+    for (let i=0;i<N;i++){
+      const s = scenes[i];
+      if (i === idx){
+        if (s.el.style.display === 'none') s.el.style.display = 'inline';
+        const local = t - SC[i].g;
+        const pin = ease(clamp(local/0.30,0,1));
+        const pout = ease(clamp((SC[i].dur - local)/0.28,0,1));
+        s.el.style.opacity = Math.min(pin, pout).toFixed(3);
+        const S = SC[i].sents.map(x=>x.t);
+        const items = s.items;
+        for (let k=0;k<items.length;k++) paintItem(items[k], local, S);
+        const fn = CUSTOM[i];
+        if (fn) fn(local, S, t);
+      } else if (s.el.style.display !== 'none'){
+        s.el.style.display = 'none';
+      }
+    }
+    for (let i=0;i<SUBS.length;i++){
+      const u = SUBS[i];
+      let a = 0;
+      if (t >= u.t0 - 0.06 && t < u.t1 + 0.02){
+        const ai = ease(clamp((t - u.t0 + 0.06)/0.14, 0, 1));
+        const ao = ease(clamp((u.t1 - 0.02 - t)/0.10, 0, 1));
+        a = Math.min(ai, ao);
+      }
+      if (a !== u.a){ u.a = a; u.el.setAttribute('opacity', a.toFixed(3)); }
+    }
+    const kx = 120 + 1680 * clamp(t/TOTAL,0,1);
+    $('progFill').setAttribute('width', (kx - 120).toFixed(1));
+    $('knob').setAttribute('cx', kx.toFixed(1));
+    $('tcode').textContent = fmt(t) + ' / ' + fmt(TOTAL);
+    $('sceneNo').textContent = String(idx+1).padStart(2,'0') + ' / ' + N;
+  }
+
+  window.setTime = setTime;
+  window.DUR = TOTAL;
+  window.SCENES = SC;
+
+  const params = new URLSearchParams(location.search);
+  const CAPTURE = params.has('capture');
+  const au = CAPTURE ? null : new Audio('narration_s3.mp3');
+  let playing = false, raf = null, pendingSeek = null;
+
+  function setAudioTime(t){
+    if (!au) return;
+    if (au.readyState >= 1) au.currentTime = clamp(t, 0, TOTAL);
+    else pendingSeek = t;
+  }
+  function startPlay(from){
+    if (!au) return;
+    if (from !== undefined) setAudioTime(from);
+    else if (pendingSeek !== null && au.readyState >= 1){ au.currentTime = pendingSeek; pendingSeek = null; }
+    au.play().then(()=>{ playing = true; raf = requestAnimationFrame(tick); }).catch(()=>{});
+  }
+  function pausePlay(){
+    if (!au) return;
+    au.pause(); playing = false; cancelAnimationFrame(raf);
+  }
+  function tick(){
+    if (!playing) return;
+    const t = au.currentTime;
+    if (au.ended || t >= TOTAL){ playing = false; setTime(TOTAL); return; }
+    setTime(t); raf = requestAnimationFrame(tick);
+  }
+  function togglePlay(){
+    if (!au) return;
+    if (playing){ pausePlay(); return; }
+    if (au.currentTime >= TOTAL - 0.05 || au.ended){ setAudioTime(0); setTime(0); }
+    startPlay();
+  }
+
+  // ---------- 进度条：点击跳转 / 拖动预览 ----------
+  const seek = $('seek'), knob = $('knob'), tip = $('seekTip'), tipTx = $('seekTipTx');
+  let dragging = false, wasPlaying = false, dragT = 0;
+
+  function xToTime(clientX){
+    const svg = $('scene');
+    let vx = clientX;
+    const ctm = svg.getScreenCTM();
+    if (ctm && ctm.a) vx = (clientX - ctm.e) / ctm.a;
+    return clamp((vx - 120) / 1680, 0, 1) * TOTAL;
+  }
+  function showTip(t, clientX){
+    const svg = $('scene');
+    let vx = clientX;
+    const ctm = svg.getScreenCTM();
+    if (ctm && ctm.a) vx = (clientX - ctm.e) / ctm.a;
+    vx = clamp(vx, 160, 1760);
+    tipTx.textContent = fmt(t);
+    tip.setAttribute('transform', 'translate(' + vx.toFixed(1) + ',0)');
+    tip.setAttribute('opacity', '1');
+  }
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    knob.setAttribute('r', '8');
+    tip.setAttribute('opacity', '0');
+    setAudioTime(dragT);
+    if (wasPlaying) startPlay(dragT);
+  }
+  if (seek){
+    seek.addEventListener('pointerdown', (e)=>{
+      if (CAPTURE) return;
+      e.preventDefault(); e.stopPropagation();
+      dragging = true; wasPlaying = playing;
+      if (playing) pausePlay();
+      try { seek.setPointerCapture(e.pointerId); } catch(_){}
+      knob.setAttribute('r', '11');
+      dragT = xToTime(e.clientX);
+      setTime(dragT); showTip(dragT, e.clientX);
+    });
+    seek.addEventListener('pointermove', (e)=>{
+      if (CAPTURE) return;
+      if (dragging){
+        dragT = xToTime(e.clientX);
+        setTime(dragT); showTip(dragT, e.clientX);
+      } else {
+        showTip(xToTime(e.clientX), e.clientX);
+      }
+    });
+    seek.addEventListener('pointerup', endDrag);
+    seek.addEventListener('pointercancel', endDrag);
+    seek.addEventListener('pointerleave', ()=>{ if (!dragging) tip.setAttribute('opacity', '0'); });
+  }
+
+  // ---------- 键盘：空格播放/暂停，← → 微调 5 s ----------
+  document.addEventListener('keydown', (e)=>{
+    if (CAPTURE) return;
+    if (e.key === ' '){ e.preventDefault(); togglePlay(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+      e.preventDefault();
+      const d = e.key === 'ArrowLeft' ? -5 : 5;
+      const step = e.shiftKey ? 30 : d;
+      const nt = clamp((playing ? au.currentTime : lastT) + step, 0, TOTAL);
+      setTime(nt); setAudioTime(nt);
+      if (playing){ au.pause(); playing = false; cancelAnimationFrame(raf); startPlay(nt); }
+    }
+  });
+
+  let lastT = 0;
+  const _setTime = setTime;
+  setTime = function(t){ lastT = clamp(t, 0, TOTAL); _setTime(t); };
+  window.setTime = setTime;
+
+  if (CAPTURE){
+    knob.style.display = 'none';
+    tip.style.display = 'none';
+    setTime(0);
+  } else {
+    document.addEventListener('click', (e)=>{
+      if (e.target && e.target.closest && e.target.closest('#seek')) return;
+      togglePlay();
+    });
+    au.addEventListener('ended', ()=>{ playing = false; setTime(TOTAL); });
+    au.addEventListener('loadedmetadata', ()=>{
+      if (pendingSeek !== null){ au.currentTime = pendingSeek; pendingSeek = null; }
+    });
+    setTime(0);
+  }
+})();
+</script>
+</body>
+</html>

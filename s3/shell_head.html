@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>计算机网络 · 速通 s3 · 第 5 章 控制平面</title>
+<style>
+  html,body{margin:0;padding:0;background:#f6f8fb}
+  body{width:1920px;height:1080px;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+  svg{display:block}
+  .it{transform-box:fill-box;transform-origin:center}
+  text{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#dbe4f0"/>
+    </pattern>
+    <radialGradient id="gBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#17212e" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shadowSm" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#17212e" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="#f6f8fb"/>
+  <circle cx="1800" cy="60" r="420" fill="url(#gBlue)"/>
+  <circle cx="80" cy="1060" r="400" fill="url(#gTeal)"/>
+  <rect width="1920" height="1080" fill="url(#dots)" opacity=".85"/>
+
+  <!-- 顶栏 -->
+  <g>
+    <rect x="120" y="33" width="14" height="14" rx="4" fill="#2563eb"/>
+    <text x="146" y="48" font-size="20" font-weight="600" fill="#7d8a9b">计算机网络 · 期末速通</text>
+    <text x="1800" y="48" font-size="20" fill="#7d8a9b" text-anchor="end">第 5 章 · 网络层 ｜ 控制平面</text>
+    <line x1="120" y1="76" x2="1800" y2="76" stroke="#e4eaf2" stroke-width="2"/>
+  </g>
+
+__SCENES__
