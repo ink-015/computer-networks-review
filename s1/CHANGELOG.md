@@ -5,6 +5,17 @@
 
 ---
 
+## [v1.0.1] - 2027-01-02
+
+### Added
+- 补齐 `render.py`（与 s2–s5 同款：无头 Edge 逐帧 `setTime` → JPEG `image2pipe` → ffmpeg 分块 libx264（`crf 20`、`yuv420p` tv range、24 fps）→ concat 无损拼接 → 合 `narration_s1.mp3`（AAC 128k）→ `render/s1.mp4` + `render/s1.srt`；`--workers / --fps / --crf / --chunk / --scene / --keep / --no-mux`）。
+- README：目录结构、成果关系图、构建步骤补上 `render.py` 与成片说明。
+
+### Changed
+- README 状态与版本号 → `v1.0.1`；「不做什么」不再写「不做完整渲染成片」。
+
+---
+
 ## [v1.0.0] - 2027-01-02
 
 首个发布版：s1 全链路齐备（讲稿 → 配音 → 时间轴 → 动画 → 分镜预览），并收入 monorepo。

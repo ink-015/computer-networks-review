@@ -1,7 +1,7 @@
 # s1 · 第 3 章 UDP / TCP 补充（课程重点）
 
-> **状态**：v1.0.0 · 已发布（动画 + 配音 + 分镜预览齐备）｜ **规模**：19 场景 · 20:06（1206.1 s）· 5,846 字口播
-> 音色：`zh-CN-YunxiNeural`（云希），速率 `+0%`，音高 `-10Hz` ｜ 版本记录：[CHANGELOG.md](CHANGELOG.md) ｜ 标签：`s1-v1.0.0`
+> **状态**：v1.0.1 · 已发布（动画 + 配音 + 分镜预览 + 渲染脚本齐备）｜ **规模**：19 场景 · 20:06（1206.1 s）· 5,846 字口播
+> 音色：`zh-CN-YunxiNeural`（云希），速率 `+0%`，音高 `-10Hz` ｜ 版本记录：[CHANGELOG.md](CHANGELOG.md) ｜ 标签：`s1-v1.0.1`
 
 ---
 
@@ -11,7 +11,7 @@
 - **覆盖内容**（依据复习手册《第 3 章 UDP/TCP 重点补充 v2》，手册小节 `1.1–6.4`）：
   UDP 首部与校验和（含手算例题）→ TCP 首部布局 → 六个标志位、序号 / 确认号（含推算例题）→ 序号空间四区间、MSS / MTU（含分段例题）→ 发送方三事件与重传场景 → 快速重传与 ACK 生成规则 → 流量控制（RcvBuffer / rwnd）→ rwnd 与 cwnd 取小（含例题）→ 三次握手 → 为什么不能只握两次 / 半开连接 → 四次挥手与 TIME_WAIT → AIMD 拥塞控制（含锯齿算例）→ 公平性与新算法（只做了解）→ 首部开销、端口速查、第 3 章易混点。
 - **考纲口径**：除 `1.13`（公平性三前提与新算法）标注为 `了解` 外，其余 18 个场景均为 `考`（必讲）；例题场景（id 带 `a` 后缀）单独成场，配合算例讲透。
-- **不做什么**：不含第 1、2 章内容（考纲已排除 1.2–1.7、2.3、2.5–2.7 等小节，见考纲对照手册）；不做完整渲染成片（`render.py` 属渲染阶段，成片 mp4 另存 Release）。
+- **不做什么**：不含第 1、2 章内容（考纲已排除 1.2–1.7、2.3、2.5–2.7 等小节，见考纲对照手册）；成片由本段 `render.py` 渲染为 `render/s1.mp4`（不入库，放 GitHub Release）。
 
 ## 2. 目录结构
 
@@ -38,6 +38,7 @@ s1/
 ├── shell_tail.html                # 页面外壳下半：字幕条 / 进度条 / 播放器脚本（含拖动、键盘）
 ├── preview.py                     # Playwright 取帧（逐场景 1 帧，可指定场景 / 秒数）
 ├── build_storyboard.py            # 预览帧 → preview/index.html 分镜总览
+├── render.py                      # 成片渲染（无头 Edge 逐帧 + ffmpeg 分块编码 + 合音轨 + SRT）
 └── preview/
     ├── index.html                 # 分镜总览（19 张卡片 + 交互提示）
     └── sc01_1.1.png … sc19_1.14.png   # 19 张场景收尾帧（1920×1080）
@@ -79,7 +80,7 @@ shell_head.html + shell_tail.html ── build_animation.py ◀─┘（同时�
                                           ▼
                                      animation.html
                                           ├─ preview.py ──▶ preview/scNN_<id>.png ── build_storyboard.py ──▶ preview/index.html
-                                          └─（后续）render.py ──▶ 成片 mp4 + SRT（Release 附件）
+                                          └─ render.py ──▶ render/s1.mp4 + s1.srt（成片，不入库 / 走 Release）
 ```
 
 - **单一上游**：内容只认 `script/s1_script.json`；字幕、配音、时间轴、动画全部由它派生。改文案 → 改 json → 重跑 `build_tts.py`（只重合改动场景）→ `build_animation.py` → `preview.py`。
@@ -107,6 +108,10 @@ python preview.py
 
 # 5) 重生成分镜总览页
 python build_storyboard.py
+
+# 6) 渲染成片（24 fps / H.264 CRF20 / AAC 128k → render/s1.mp4 + s1.srt；--workers 默认 min(10, 核数-2)）
+python render.py --workers 10
+python render.py --scene 1          # 只渲第 1 个场景（试片）
 ```
 
 **观看**：浏览器直接打开 `animation.html`（离线可用）。操作：
@@ -156,4 +161,4 @@ python build_storyboard.py
 
 ## 8. 变更记录
 
-见 [CHANGELOG.md](CHANGELOG.md)（当前 `v1.0.0` · 2027-01-02）。仓库全局规范见 [../README.md](../README.md)。
+见 [CHANGELOG.md](CHANGELOG.md)（当前 `v1.0.1` · 2027-01-02）。仓库全局规范见 [../README.md](../README.md)。
